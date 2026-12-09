@@ -1,0 +1,163 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(rgba(11, 16, 32, 0.25), rgba(11, 16, 32, 0.25)),
+    url("./cozy-room-with-sunset-student.jpg") center / cover no-repeat fixed;
+}
+
+@media (min-width: 900px) {
+  body {
+    justify-content: flex-start;
+    padding-left: 8vw;
+  }
+}
+
+.sw {
+  width: 360px;
+  max-width: calc(100% - 32px);
+  margin: 50px 0;
+  padding: 28px 24px 24px;
+  background: rgba(17, 24, 43, 0.6);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: white;
+  border-radius: 28px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.sw-modes {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.sw .tab {
+  padding: 8px 18px;
+  background: transparent;
+  color: #8fa3c7;
+  border: 1px solid #3a4a6b;
+}
+
+.sw .tab.active {
+  background: white;
+  color: #11182b;
+  border-color: white;
+}
+
+.sw-phase {
+  margin: 0 0 14px;
+  font-weight: bold;
+}
+
+.sw-phase.work {
+  color: #ff6b6b;
+}
+
+.sw-phase.break {
+  color: #3fe07f;
+}
+
+.sw-time {
+  margin: 8px 0 28px;
+  padding: 24px 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  font-family: "Courier New", monospace;
+  font-size: 38px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #7fd6ff;
+  text-shadow: 0 0 18px rgba(127, 214, 255, 0.5);
+}
+
+.sw-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sw button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.sw button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.sw button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.sw button.primary {
+  background: #3fe07f;
+  color: #06241a;
+}
+
+.sw button.primary:hover:not(:disabled) {
+  background: #5ff09a;
+}
+
+.sw button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.sw-laps {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.sw-laps li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+.sw-laps li span:nth-child(2) {
+  color: #7fd6ff;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+}
+
+.sw-laps li span:last-child {
+  color: #8fa3c7;
+  font-family: "Courier New", monospace;
+}
+
+.sw-laps li.fast {
+  background: rgba(63, 224, 127, 0.18);
+}
+
+.sw-laps li.fast span {
+  color: #3fe07f;
+}
+
+.sw-laps li.slow {
+  background: rgba(255, 107, 107, 0.18);
+}
+
+.sw-laps li.slow span {
+  color: #ff6b6b;
+}
