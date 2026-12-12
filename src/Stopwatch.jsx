@@ -4,16 +4,14 @@ import "./Stopwatch.css";
 const WORK_TIME = 25 * 60 * 100;
 const BREAK_TIME = 5 * 60 * 100;
 
-function pad(n) {
-  return String(n).padStart(2, "0");
-}
-
-function formatTime(time) {
-  const hundredths = time % 100;
-  const seconds = Math.floor(time / 100) % 60;
-  const minutes = Math.floor(time / 6000) % 60;
-  const hours = Math.floor(time / 360000);
-  return pad(hours) + ":" + pad(minutes) + ":" + pad(seconds) + "." + pad(hundredths);
+function format_time(total) {
+  const hundredths = total % 100;
+  const secs = Math.floor(total / 100);
+  const s = secs % 60;
+  const m = Math.floor(secs / 60) % 60;
+  const h = Math.floor(secs / 3600);
+  const two = (n) => (n < 10 ? "0" + n : "" + n);
+  return two(h) + ":" + two(m) + ":" + two(s) + "." + two(hundredths);
 }
 
 export default function Stopwatch() {
@@ -26,15 +24,13 @@ export default function Stopwatch() {
   const isPomodoro = mode === "pomodoro";
   const limit = phase === "work" ? WORK_TIME : BREAK_TIME;
 
+
   useEffect(() => {
     if (!running) return;
-
-    const id = setInterval(() => {
-      setTime((t) => t + 1);
-    }, 10);
-
+    const id = setInterval(() => setTime((t) => t + 1), 10);
     return () => clearInterval(id);
   }, [running]);
+
 
   useEffect(() => {
     if (isPomodoro && time >= limit) {
@@ -43,8 +39,18 @@ export default function Stopwatch() {
     }
   }, [time, isPomodoro, limit, phase]);
 
+  function handleStart() {
+    setRunning(true);
+  }
+
+  function handleStop() {
+    setRunning(false);
+  }
+
   function handleLap() {
-    setLaps([...laps, time]);
+    if (!running || isPomodoro) return;
+    const prevTotal = laps.length ? laps[laps.length - 1].total : 0;
+    setLaps([...laps, { total: time, split: time - prevTotal }]);
   }
 
   function handleReset() {
@@ -61,20 +67,21 @@ export default function Stopwatch() {
 
   const shown = isPomodoro ? limit - time : time;
 
-  const lapTimes = laps.map((lap, index) => (index === 0 ? lap : lap - laps[index - 1]));
-  const fastest = Math.min(...lapTimes);
-  const slowest = Math.max(...lapTimes);
+  const splits = laps.map((l) => l.split);
+  const best = splits.length ? Math.min(...splits) : null;
+  const worst = splits.length ? Math.max(...splits) : null;
+  const showColors = splits.length > 1 && best !== worst;
 
-  function getLapClass(lapTime) {
-    if (laps.length < 2) return "";
-    if (lapTime === fastest) return "fast";
-    if (lapTime === slowest) return "slow";
-    return "";
+  function lapClass(split) {
+    if (!showColors) return "lap-item";
+    if (split === best) return "lap-item fastest";
+    if (split === worst) return "lap-item slowest";
+    return "lap-item";
   }
 
   return (
-    <div className="sw" dir="ltr">
-      <div className="sw-modes">
+    <div className="stopwatch">
+      <div className="modes">
         <button
           className={mode === "stopwatch" ? "tab active" : "tab"}
           onClick={() => changeMode("stopwatch")}
@@ -90,34 +97,35 @@ export default function Stopwatch() {
       </div>
 
       {isPomodoro && (
-        <p className={"sw-phase " + phase}>
-          {phase === "work" ? "Work Time" : "Rest Time"}
-        </p>
+        <p className="phase">{phase === "work" ? "Work" : "Break"}</p>
       )}
 
-      <div className="sw-time">{formatTime(shown)}</div>
+      <div className="display">{format_time(shown)}</div>
 
-      <div className="sw-controls">
-        <button className="primary" onClick={() => setRunning(!running)}>
-          {running ? "Stop" : "Start"}
+      <div className="controls">
+        <button className="start" onClick={handleStart} disabled={running}>
+          START
         </button>
-
+        <button className="stop" onClick={handleStop} disabled={!running}>
+          STOP
+        </button>
         {!isPomodoro && (
-          <button onClick={handleLap} disabled={!running}>
-            Lap
+          <button className="lap" onClick={handleLap} disabled={!running}>
+            LAP
           </button>
         )}
-
-        <button onClick={handleReset}>Reset</button>
+        <button className="reset" onClick={handleReset}>
+          Reset
+        </button>
       </div>
 
-      {!isPomodoro && (
-        <ul className="sw-laps">
-          {laps.map((lap, index) => (
-            <li key={index} className={getLapClass(lapTimes[index])}>
-              <span>Lap {index + 1}</span>
-              <span>{formatTime(lapTimes[index])}</span>
-              <span>{formatTime(lap)}</span>
+      {!isPomodoro && laps.length > 0 && (
+        <ul className="laps">
+          {laps.map((lap, i) => (
+            <li key={i} className={lapClass(lap.split)}>
+              <span>Lap {i + 1}</span>
+              <span>{format_time(lap.split)}</span>
+              <span>{format_time(lap.total)}</span>
             </li>
           ))}
         </ul>
@@ -125,14 +133,3 @@ export default function Stopwatch() {
     </div>
   );
 }
-
-/*Comments for explain my code:
-1. I created a Stopwatch component that can function as both a stopwatch and a Pomodoro timer.
-2. I used React's useState and useEffect hooks to manage the state and side effects of the component.
-3. The component has two modes: "stopwatch" and "pomodoro", which can be toggled using buttons.
-4. In Pomodoro mode, the timer alternates between work and break phases, with predefined durations for each.
-5. The time is displayed in a formatted manner, showing hours, minutes, seconds, and hundredths of a second.
-6. The component allows users to start, stop, reset the timer, and record lap times in stopwatch mode.
-7. Lap times are displayed in a list, with the fastest and slowest laps highlighted for easy identification.
-8. The component is styled using an external CSS file (Stopwatch.css) to enhance its visual appearance. 
-*/
