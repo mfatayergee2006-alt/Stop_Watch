@@ -24,13 +24,11 @@ export default function Stopwatch() {
   const isPomodoro = mode === "pomodoro";
   const limit = phase === "work" ? WORK_TIME : BREAK_TIME;
 
-
   useEffect(() => {
     if (!running) return;
     const id = setInterval(() => setTime((t) => t + 1), 10);
     return () => clearInterval(id);
   }, [running]);
-
 
   useEffect(() => {
     if (isPomodoro && time >= limit) {
@@ -72,57 +70,61 @@ export default function Stopwatch() {
   const worst = splits.length ? Math.max(...splits) : null;
   const showColors = splits.length > 1 && best !== worst;
 
-  function lapClass(split) {
-    if (!showColors) return "lap-item";
-    if (split === best) return "lap-item fastest";
-    if (split === worst) return "lap-item slowest";
-    return "lap-item";
+  function swlapClass(split) {
+    if (!showColors) return "sw-lap-item";
+    if (split === best) return "sw-lap-item fastest";
+    if (split === worst) return "sw-lap-item slowest";
+    return "sw-lap-item";
   }
 
   return (
-    <div className="stopwatch">
-      <div className="modes">
-        <button
-          className={mode === "stopwatch" ? "tab active" : "tab"}
-          onClick={() => changeMode("stopwatch")}
-        >
-          Stopwatch
-        </button>
-        <button
-          className={isPomodoro ? "tab active" : "tab"}
-          onClick={() => changeMode("pomodoro")}
-        >
-          Pomodoro
-        </button>
-      </div>
-
-      {isPomodoro && (
-        <p className="phase">{phase === "work" ? "Work" : "Break"}</p>
-      )}
-
-      <div className="display">{format_time(shown)}</div>
-
-      <div className="controls">
-        <button className="start" onClick={handleStart} disabled={running}>
-          START
-        </button>
-        <button className="stop" onClick={handleStop} disabled={!running}>
-          STOP
-        </button>
-        {!isPomodoro && (
-          <button className="lap" onClick={handleLap} disabled={!running}>
-            LAP
+    <>
+      <div className="sw">
+        <div className="sw-modes">
+          <button
+            className={mode === "stopwatch" ? "sw-tab active" : "sw-tab"}
+            onClick={() => changeMode("stopwatch")}
+          >
+            Stopwatch
           </button>
+          <button
+            className={isPomodoro ? "sw-tab active" : "sw-tab"}
+            onClick={() => changeMode("pomodoro")}
+          >
+            Pomodoro
+          </button>
+        </div>
+
+        {isPomodoro && (
+          <p className={phase === "work" ? "sw-phase work" : "sw-phase break"}>
+            {phase === "work" ? "Work" : "Break"}
+          </p>
         )}
-        <button className="reset" onClick={handleReset}>
-          Reset
-        </button>
+
+        <div className="sw-time">{format_time(shown)}</div>
+
+        <div className="sw-controls">
+          <button className="sw-start" onClick={handleStart} disabled={running}>
+            START
+          </button>
+          <button className="sw-stop" onClick={handleStop} disabled={!running}>
+            STOP
+          </button>
+          {!isPomodoro && (
+            <button className="sw-lap" onClick={handleLap} disabled={!running}>
+              LAP
+            </button>
+          )}
+          <button className="sw-reset" onClick={handleReset}>
+            Reset
+          </button>
+        </div>
       </div>
 
       {!isPomodoro && laps.length > 0 && (
-        <ul className="laps">
+        <ul className="sw-laps">
           {laps.map((lap, i) => (
-            <li key={i} className={lapClass(lap.split)}>
+            <li key={i} className={swlapClass(lap.split)}>
               <span>Lap {i + 1}</span>
               <span>{format_time(lap.split)}</span>
               <span>{format_time(lap.total)}</span>
@@ -130,6 +132,6 @@ export default function Stopwatch() {
           ))}
         </ul>
       )}
-    </div>
+    </>
   );
 }

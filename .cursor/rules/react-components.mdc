@@ -1,0 +1,14 @@
+---
+alwaysApply: true
+---
+# React Components
+Rules for components in this project.
+
+## Structure
+- One component per file.
+- Use function components with hooks.
+- Put heavy calculations outside the component.
+
+## Examples
+Wrong: put "return" alone on a line, then "(" on the next line
+Right: return (
