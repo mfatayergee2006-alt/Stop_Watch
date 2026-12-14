@@ -50,6 +50,9 @@ body {
   background: transparent;
   color: #8fa3c7;
   border: 1px solid #3a4a6b;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .sw .sw-tab.active {
@@ -87,44 +90,54 @@ body {
 .sw-controls {
   display: flex;
   justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
 }
 
-.sw button {
+.sw-controls button {
+  min-width: 70px;
+  padding: 10px 12px;
   font-family: inherit;
-  padding: 10px 16px;
-  border: none;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: white;
   font-size: 10px;
   font-weight: bold;
+  line-height: 1;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  border: none;
+  border-radius: 999px;
   cursor: pointer;
   transition: background 0.2s, transform 0.1s;
 }
 
-.sw button:hover:not(:disabled) {
+.sw-controls button:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.22);
 }
 
-.sw button:active:not(:disabled) {
+.sw-controls button:active:not(:disabled) {
   transform: scale(0.95);
 }
 
-.sw button.primary {
+.sw-controls button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.sw-controls button.sw-start {
   background: #3fe07f;
   color: #06241a;
 }
 
-.sw button.primary:hover:not(:disabled) {
-  background: #5ff09a;
+.sw-controls button.sw-stop {
+  background: #ff6b6b;
+  color: #2a0808;
 }
 
-.sw button:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
+.sw-controls button.sw-stop:hover:not(:disabled) {
+  background: #ff8a8a;
 }
+
 
 .sw-laps {
   list-style: none;

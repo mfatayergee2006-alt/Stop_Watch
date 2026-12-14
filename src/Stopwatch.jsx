@@ -51,6 +51,11 @@ export default function Stopwatch() {
     setLaps([...laps, { total: time, split: time - prevTotal }]);
   }
 
+  function handleBreak() {
+    setTime(0);
+    setPhase(phase === "work" ? "break" : "work");
+  }
+
   function handleReset() {
     setRunning(false);
     setTime(0);
@@ -115,19 +120,24 @@ export default function Stopwatch() {
               LAP
             </button>
           )}
+          {isPomodoro && (
+            <button className="sw-break" onClick={handleBreak}>
+              {phase === "work" ? "BREAK" : "WORK"}
+            </button>
+          )}
           <button className="sw-reset" onClick={handleReset}>
             Reset
           </button>
         </div>
       </div>
 
-      {!isPomodoro && laps.length > 0 && (
+      {laps.length > 0 && (
         <ul className="sw-laps">
-          {laps.map((lap, i) => (
-            <li key={i} className={swlapClass(lap.split)}>
+          {laps.map((l, i) => (
+            <li key={i} className={swlapClass(l.split)}>
               <span>Lap {i + 1}</span>
-              <span>{format_time(lap.split)}</span>
-              <span>{format_time(lap.total)}</span>
+              <span>{format_time(l.split)}</span>
+              <span>{format_time(l.total)}</span>
             </li>
           ))}
         </ul>
